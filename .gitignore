@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .env
 .idea
+.obsidian/
+
+# 操作系统
+.DS_Store
+Thumbs.db
