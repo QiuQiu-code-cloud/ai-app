@@ -1,7 +1,7 @@
-# d4_package/__init__.py
-# 包的入口文件，标记这是一个包
-# 可以是空文件，也可以写批量导出语句
-
-from .wordfreq import read_text, tokenize, filter_stopwords, count_words, STOPWORDS
-
-__all__ = ["read_text", "tokenize", "filter_stopwords", "count_words", "STOPWORDS"]
+# _*_coding : utf-8 _*_
+# @Time : 2026/12/9 11:29
+# @Auther : 谢启超
+# @File : __init__.py
+# @Project : ai-app
+from .word_freq import read_file, purify_words, counter_word, STOPWORDS
+__all__ = ['read_file', 'purify_words', 'counter_word', 'STOPWORDS']

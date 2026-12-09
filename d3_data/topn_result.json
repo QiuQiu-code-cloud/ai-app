@@ -1,0 +1,52 @@
+[
+  {
+    "rank": 1,
+    "word": "machine",
+    "count": 6
+  },
+  {
+    "rank": 2,
+    "word": "learning",
+    "count": 6
+  },
+  {
+    "rank": 3,
+    "word": "model",
+    "count": 6
+  },
+  {
+    "rank": 4,
+    "word": "models",
+    "count": 6
+  },
+  {
+    "rank": 5,
+    "word": "development",
+    "count": 5
+  },
+  {
+    "rank": 6,
+    "word": "developers",
+    "count": 5
+  },
+  {
+    "rank": 7,
+    "word": "application",
+    "count": 4
+  },
+  {
+    "rank": 8,
+    "word": "applications",
+    "count": 4
+  },
+  {
+    "rank": 9,
+    "word": "language",
+    "count": 4
+  },
+  {
+    "rank": 10,
+    "word": "data",
+    "count": 4
+  }
+]
