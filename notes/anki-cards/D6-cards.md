@@ -3,88 +3,60 @@ tags: [anki-cards]
 deck: AI应用开发
 ---
 
-# D6 · 虚拟环境与依赖管理实战（卡片）
+# D6 · FastAPI 进阶（卡片）
 
 START
 问答题
-正面: venv 的本质是什么？
-背面: 一个包含独立 site-packages 的目录 + 激活脚本；激活后 PATH 指向它的 python/pip，装包只进这个目录，与其他项目隔离
-Tags: D6 venv
+正面: CORS 是什么？为什么需要它？
+背面: 跨源资源共享，解决浏览器同源策略限制。前端跑 5173、后端跑 8000，不同源，浏览器默认不让前端直接请求后端
+Tags: D6 CORS
 END
 
 START
 问答题
-正面: 怎么用代码判断当前是否在 venv 里？
-背面: sys.prefix != sys.base_prefix；base_prefix 是全局 Python，激活 venv 后 sys.prefix 变成 .venv 目录
-Tags: D6 venv
+正面: FastAPI 里怎么配置 CORS？allow_origins 写什么？
+背面: app.add_middleware(CORSMiddleware, ...)。allow_origins 写前端地址（如 http://localhost:5173）；开发期可以 ["*"]，生产必须写死域名
+Tags: D6 CORS
 END
 
 START
 问答题
-正面: requirements.txt 怎么生成、怎么用？
-背面: 生成：pip freeze > requirements.txt；还原：pip install -r requirements.txt
-Tags: D6 pip
+正面: Depends() 的核心用途是什么？
+背面: 把公共逻辑（分页参数、权限校验）抽成依赖函数，需要的接口加 Depends 自动调用。改一处全项目生效
+Tags: D6 Depends
 END
 
 START
 问答题
-正面: 版本说明符 ==、>=、~=、!= 分别是什么意思？
-背面: == 精确锁定；>= 最低版本；~=1.4.2 表示 >=1.4.2 且 <1.5（兼容锁定）；!= 排除指定版本
-Tags: D6 pip
+正面: Depends 里的分页参数校验（page >= 1）为什么要在依赖里做？
+背面: 所有列表接口都要校验，写在依赖函数里只写一次；接口函数只关心业务逻辑，DRY 原则
+Tags: D6 Depends
 END
 
 START
 问答题
-正面: PowerShell 里 pip install requests>=2.0 为什么会报错？
-背面: > 被 PowerShell 当成输出重定向；含 <>| 的参数要加引号：pip install "requests>=2.0"
-Tags: D6 坑
+正面: response_model 有什么作用？
+背面: 1) 自动过滤多余字段（如 author_id 不返回）；2) 生成 /docs 里的响应示例和类型。加在路由装饰器上
+Tags: D6 response_model
 END
 
 START
 问答题
-正面: pip freeze 导出和只写直接依赖有什么区别？
-背面: freeze 记录环境里全部包（含间接依赖）；只写直接依赖则子依赖由 pip 自动解析。小项目 freeze 够用
-Tags: D6 pip
+正面: response_model 放在路由装饰器上和直接返回 dict 有什么区别？
+背面: 有 response_model 时 FastAPI 会自动把返回对象转成 Pydantic 模型、过滤不在模型里的字段、生成文档示例；没写就原样返回，无过滤无文档
+Tags: D6 response_model
 END
 
 START
 问答题
-正面: pip show 的作用是什么？
-背面: 查看某个包的版本、简介、它依赖谁（Requires）、被谁依赖（Required-by）
-Tags: D6 pip
+正面: 401 和 403 的区别？
+背面: 401 未认证（没登录/没带 token）；403 无权限（登录了但角色不够，如普通用户不能访问 admin 接口）
+Tags: D6 状态码
 END
 
 START
 问答题
-正面: pip list 里有包，运行却 ModuleNotFoundError，为什么？
-背面: 当前解释器不是装包的那个环境（常见于 IDE 没选 .venv 解释器）；用 sys.executable 确认真身在跑哪个 Python
-Tags: D6 坑
-END
-
-START
-问答题
-正面: .venv 要不要提交到 Git？
-背面: 不要。体积大、平台相关、可随时用 requirements.txt 重建；写进 .gitignore，误提交用 git rm -r --cached .venv 移除
-Tags: D6 git
-END
-
-START
-问答题
-正面: 换一台电脑如何完整还原项目环境？
-背面: 装同版本 Python → git clone → python -m venv .venv → 激活 → pip install -r requirements.txt
-Tags: D6 流程
-END
-
-START
-问答题
-正面: uv 和 poetry 是什么（一句话）？
-背面: uv 是 Rust 写的极速 pip/venv 替代工具；poetry 是依赖管理+打包一体的工具。当前阶段 venv+pip 够用
-Tags: D6 工具
-END
-
-START
-问答题
-正面: 忘了激活 venv 就 pip install 会怎样？
-背面: 包装进全局 Python，污染全局环境；养成习惯：装包前先看提示符有没有 (.venv)
-Tags: D6 坑
+正面: FastAPI 怎么把 Pydantic 的 422 校验异常格式化成统一 JSON？
+背面: 用 @app.exception_handler(RequestValidationError) 注册异常处理器，自定义返回格式如 {"code":422,"message":"...","errors":[...]}
+Tags: D6 异常
 END
