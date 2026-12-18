@@ -74,7 +74,6 @@ def get_pagination(page: int = 1, size: int = 20):
     return {"skip": skip, "limit": size}
 
 
-# ===== 路由 =====
 @app.get("/todos", response_model=list[TodoResponse], summary="查询列表（支持分页）")
 def list_todos(pagination: dict = Depends(get_pagination)):
     skip = pagination["skip"]
@@ -90,6 +89,7 @@ def get_todo(todo_id: int):
     return todo
 
 
+# POST 成功:默认也是200，但是RESRTful规范推荐使用201（表示创建成功），所以加status_code=201
 @app.post("/todos", response_model=TodoResponse, status_code=201, summary="新增")
 def create_todo(todo: TodoCreate):
     new_id = max((t["id"] for t in _todos), default=0) + 1

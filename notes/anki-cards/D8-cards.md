@@ -64,7 +64,7 @@ END
 START
 问答题
 正面: openapi.json 是什么？Apifox 为什么能一键导入？
-背面: FastAPI 自动生成的接口描述规范（OpenAPI/Swagger 格式），包含所有路由、参数、请求体示例；Apifox 读取它自动建出全部接口
+背面: FastAPI 自动生成的（OpenAPI/Swagger 格式），包含所有路由、参数、请求体示例；Apifox 读取它自动建出全部接口
 Tags: D8 调试工具
 END
 

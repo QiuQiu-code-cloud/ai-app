@@ -5,6 +5,11 @@ __pycache__/
 .idea
 .obsidian/
 
+# 前端
+node_modules/
+dist/
+*.local
+
 # 操作系统
 .DS_Store
 Thumbs.db
